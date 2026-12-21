@@ -1,0 +1,88 @@
+name: Test Setup pnpm
+
+on:
+  push:
+    branches: [main]
+  # Every pull request, with no path filter, so the check can be required.
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  # Cancel only superseded pull request runs: every push to main is checked.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # The Git hooks are not needed in CI.
+  LEFTHOOK: 0
+
+jobs:
+  setup:
+    name: Setup (cache ${{ matrix.cache }}, install ${{ matrix.install }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - cache: true
+            install: true
+          - cache: false
+            install: true
+          - cache: false
+            install: false
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The action of this repository, to check it before a caller uses it.
+      - name: Setup pnpm
+        uses: ./actions/setup-pnpm
+        with:
+          cache: ${{ matrix.cache }}
+          install: ${{ matrix.install }}
+
+      - name: Check the versions
+        run: |
+          set -euo pipefail
+          test "$(node --version)" = "v$(cat .nvmrc)"
+          test "pnpm@$(pnpm --version)" = "$(jq --raw-output '.packageManager | split("+")[0]' package.json)"
+
+      - name: Check the dependencies
+        env:
+          INSTALL: ${{ matrix.install }}
+        run: |
+          set -euo pipefail
+          if [ "${INSTALL}" = 'true' ]; then
+            pnpm exec prettier --version
+          else
+            test ! -e node_modules
+          fi
+
+  invalid-input:
+    name: Refuse an invalid input
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm with a typo
+        id: typo
+        continue-on-error: true
+        uses: ./actions/setup-pnpm
+        with:
+          cache: flase
+
+      - name: Check that the action failed
+        env:
+          OUTCOME: ${{ steps.typo.outcome }}
+        run: test "${OUTCOME}" = 'failure'
