@@ -1,0 +1,47 @@
+name: Test Install CodeRabbit CLI
+
+on:
+  push:
+    branches: [main]
+  # Every pull request, with no path filter, so the check can be required.
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  # Cancel only superseded pull request runs: every push to main is checked.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # The Git hooks are not needed in CI.
+  LEFTHOOK: 0
+
+jobs:
+  install:
+    name: Install
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The action of this repository, to check it before a caller uses it.
+      - name: Install CodeRabbit CLI
+        id: install
+        uses: ./actions/install-coderabbit-cli
+
+      - name: Check the installation
+        env:
+          VERSION: ${{ steps.install.outputs.version }}
+          CODERABBIT: ${{ steps.install.outputs.path }}
+        run: |
+          set -euo pipefail
+          test -n "${VERSION}"
+          test -x "${CODERABBIT}"
+          command -v coderabbit
+          coderabbit --version

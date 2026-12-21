@@ -31,7 +31,34 @@
   // Keep the ranges as they are written in package.json, and only bump them.
   rangeStrategy: 'bump',
 
+  // Track the CodeRabbit CLI releases from their official metadata endpoint.
+  customDatasources: {
+    'coderabbit-cli': {
+      defaultRegistryUrlTemplate: 'https://cli.coderabbit.ai/releases/latest/bundle.json',
+      format: 'json',
+      transformTemplates: ['{"releases": [{"version": version}]}'],
+    },
+  },
+
+  // Update the default version of the install-coderabbit-cli action.
+  customManagers: [
+    {
+      customType: 'regex',
+      managerFilePatterns: [
+        '/(^|/)actions/install-coderabbit-cli/action\\.yml$/',
+      ],
+      matchStrings: [
+        '# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+)\\n\\s+default: (?<currentValue>[0-9]+(?:\\.[0-9]+)+)',
+      ],
+    },
+  ],
+
   packageRules: [
+    {
+      description: 'The CodeRabbit CLI feed has no release timestamps, so minimumReleaseAge cannot check it.',
+      matchDatasources: ['custom.coderabbit-cli'],
+      minimumReleaseAge: null,
+    },
     {
       description: 'Override the "chore" and "fix(deps)" types that config:recommended sets.',
       matchPackageNames: ['*'],
