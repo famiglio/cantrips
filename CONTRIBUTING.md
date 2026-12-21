@@ -41,15 +41,16 @@ There is no build and no spelling check, so those commands of the Famiglio guide
 
 ## Checks on GitHub
 
-Each pull request runs the same scripts as your computer:
+Each pull request runs these checks, most of them with the same scripts as your computer:
 
-| Check        | What it runs                                              |
-| ------------ | --------------------------------------------------------- |
-| Code quality | `lint`, `lint:types` and `fmt`                            |
-| Configs      | `validate:config:lefthook` and `validate:config:renovate` |
-| PR title     | Commitlint on the title, and `lint:commit`                |
+| Check        | What it runs                                                                  |
+| ------------ | ----------------------------------------------------------------------------- |
+| Code quality | `lint`, `lint:types` and `fmt`                                                |
+| Configs      | `validate:config:lefthook` and `validate:config:renovate`                     |
+| PR title     | Commitlint on the title, and `lint:commit`                                    |
+| Workflows    | actionlint and zizmor, with the `check-workflows` action. No script runs them |
 
-The rules in `.github/rulesets/protect-default-branch.json` require the three checks, and allow only a squash merge. To change a rule, change the file in a pull request first. An administrator then applies it on GitHub.
+The rules in `.github/rulesets/protect-default-branch.json` require Code quality, Configs and PR title, and allow only a squash merge. To change a rule, change the file in a pull request first. An administrator then applies it on GitHub.
 
 ## Release
 
@@ -66,5 +67,6 @@ Pin an action by tag (`@v0.1.0`) or, when a workflow handles secrets, by commit 
 ## Make a change
 
 - Add an action as a folder of `actions/`, with an `action.yml`, its scripts and a README. Add it to the table of the root README.
+- In a workflow, call an action of this repository with `$/actions/<name>`, not `./actions/<name>`: it always comes from the commit of the workflow.
 - Follow the [standards](docs/standards/). They are exact copies from [Famiglio Rede](https://github.com/famiglio/rede), so do not edit them. Write a change for this project in `docs/standards/<standard>.local.md`.
 - Before you open a pull request, run `pnpm lint+fmt:check` and `pnpm lint:types`.

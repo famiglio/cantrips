@@ -31,7 +31,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup pnpm
-        uses: ./actions/setup-pnpm
+        uses: $/actions/setup-pnpm
 
       # With a fake gh, so it creates no release.
       - name: Test
@@ -55,7 +55,7 @@ jobs:
       # v0.1.0 has a release, and the token of this job can only read.
       - name: Release a version that exists
         id: release
-        uses: ./actions/create-release
+        uses: $/actions/create-release
         with:
           token: ${{ github.token }}
           version: 0.1.0

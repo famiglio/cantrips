@@ -31,7 +31,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup pnpm
-        uses: ./actions/setup-pnpm
+        uses: $/actions/setup-pnpm
 
       - name: Validate lefthook config file
         run: pnpm validate:config:lefthook

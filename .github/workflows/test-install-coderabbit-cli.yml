@@ -33,7 +33,7 @@ jobs:
       # The action of this repository, to check it before a caller uses it.
       - name: Install CodeRabbit CLI
         id: install
-        uses: ./actions/install-coderabbit-cli
+        uses: $/actions/install-coderabbit-cli
 
       - name: Check the installation
         env:
