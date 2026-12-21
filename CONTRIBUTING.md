@@ -23,6 +23,7 @@ Do not report a vulnerability in a public issue. Follow the [security policy](SE
 | `fmt:fix`             | Formats the files                                                                        | Yes           |
 | `lint+fmt:check`      | Runs `lint` and `fmt`                                                                    | No            |
 | `lint+fmt:fix`        | Runs `lint:fix` and `fmt:fix`                                                            | Yes           |
+| `test`                | Tests the scripts of the actions. It needs [`jq`](https://jqlang.org/)                   | No            |
 | `validate:configs`    | Checks the configuration of Lefthook and Renovate. It downloads Renovate, which is large | No            |
 | `validate:skills`     | Checks the agent skills against the Agent Skills specification                           | No            |
 | `note:change`         | Asks what changed, and writes a changeset                                                | Yes           |
@@ -30,7 +31,7 @@ Do not report a vulnerability in a public issue. Follow the [security policy](SE
 | `sync:fix:config:git` | Adds the shared Git configuration to this clone. `pnpm install` runs it                  | Yes           |
 | `commit`              | Asks questions, and writes the commit message                                            | No            |
 
-There are no tests, no build and no spelling check, so those commands of the Famiglio guide do not exist here.
+There is no build and no spelling check, so those commands of the Famiglio guide do not exist here.
 
 ## Git hooks
 

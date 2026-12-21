@@ -1,0 +1,70 @@
+name: Test Create Release
+
+on:
+  push:
+    branches: [main]
+  # Every pull request, with no path filter, so the check can be required.
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  # Cancel only superseded pull request runs: every push to main is checked.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  # The Git hooks are not needed in CI.
+  LEFTHOOK: 0
+
+jobs:
+  script:
+    name: Create release script
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: ./actions/setup-pnpm
+
+      # With a fake gh, so it creates no release.
+      - name: Test
+        run: pnpm test
+
+  action:
+    name: Create release action
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # A pending changeset would stop the action before it asks GitHub.
+      - name: Remove the changesets
+        run: find .changeset -name '*.md' ! -name README.md -delete
+
+      # v0.1.0 has a release, and the token of this job can only read.
+      - name: Release a version that exists
+        id: release
+        uses: ./actions/create-release
+        with:
+          token: ${{ github.token }}
+          version: 0.1.0
+
+      - name: Check the outputs
+        env:
+          CREATED: ${{ steps.release.outputs.created }}
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          set -euo pipefail
+          test "${CREATED}" = 'false'
+          test -z "${TAG}"

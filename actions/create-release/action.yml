@@ -1,0 +1,41 @@
+name: Create release
+description: Tags the version of the project and creates its GitHub release, when no changeset waits and the version has no release yet.
+author: Famiglio
+
+branding:
+  icon: tag
+  color: purple
+
+inputs:
+  token:
+    description: A token with the contents write permission. A tag created with GITHUB_TOKEN starts no other workflow, so use the token of a GitHub App when one must start.
+    required: true
+  version:
+    description: The version to release, without the "v". Defaults to the version of package.json.
+    required: false
+    default: ''
+  changelog:
+    description: The changelog to take the notes from, such as CHANGELOG.md. By default, GitHub generates the notes.
+    required: false
+    default: ''
+
+outputs:
+  created:
+    description: Whether this run created the release, true or false.
+    value: ${{ steps.release.outputs.created }}
+  tag:
+    description: The tag of the release that this run created, such as v1.4.0. Empty when it created none.
+    value: ${{ steps.release.outputs.tag }}
+
+runs:
+  using: composite
+  steps:
+    - name: Tag the version and create the release
+      id: release
+      shell: bash
+      env:
+        GH_REPO: ${{ github.repository }}
+        GH_TOKEN: ${{ inputs.token }}
+        INPUT_CHANGELOG: ${{ inputs.changelog }}
+        INPUT_VERSION: ${{ inputs.version }}
+      run: bash "${{ github.action_path }}/create-release.sh"
