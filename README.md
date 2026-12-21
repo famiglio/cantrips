@@ -1,5 +1,7 @@
 # cantrips
 
+![The word cantrips, drawn as a pipeline that ends in a spark.](assets/banner.svg)
+
 Minor spells for your CI/CD pipelines. Reusable GitHub Actions for the Famiglio ecosystem.
 
 Each action lives in its own folder in `actions/`, and you can use it from any workflow of a Famiglio repository.
