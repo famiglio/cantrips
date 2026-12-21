@@ -1,0 +1,131 @@
+{
+  "skills": {
+    "rites-release": {
+      "commit": "f140c8a08e2e786e1aeb9f8fe58a78d2b1d0e54c",
+      "computedHash": "561fee16a8a18bb8a768b62ac475ff079baca95f0627085bdad96a5885779412",
+      "skillPath": "skills/rites-release/SKILL.md",
+      "source": "famiglio/rites",
+      "sourceType": "github"
+    },
+    "rites-sync": {
+      "commit": "f140c8a08e2e786e1aeb9f8fe58a78d2b1d0e54c",
+      "computedHash": "ac915122463a63e0ab4758bb8d5cdd5ad9c2c21ace72b2afe0b8657fd93c0818",
+      "skillPath": "skills/rites-sync/SKILL.md",
+      "source": "famiglio/rites",
+      "sourceType": "github"
+    },
+    "rites-sync-version-node": {
+      "commit": "f140c8a08e2e786e1aeb9f8fe58a78d2b1d0e54c",
+      "computedHash": "41b0c59734df32d7044cc2c437b8b7ae42c8b123d6e8966638d45e8455cb7c03",
+      "skillPath": "skills/rites-sync-version-node/SKILL.md",
+      "source": "famiglio/rites",
+      "sourceType": "github"
+    },
+    "rites-sync-version-pnpm": {
+      "commit": "f140c8a08e2e786e1aeb9f8fe58a78d2b1d0e54c",
+      "computedHash": "9fb87f751283d76164fd798fbb10f51718dae508a9ed977b9f9e02c2542c0156",
+      "skillPath": "skills/rites-sync-version-pnpm/SKILL.md",
+      "source": "famiglio/rites",
+      "sourceType": "github"
+    },
+    "rites-validate-config-coderabbit": {
+      "commit": "f140c8a08e2e786e1aeb9f8fe58a78d2b1d0e54c",
+      "computedHash": "ca74c54348de302853a4b6255d3c55264df115d1eef23ebe274a77b58be1fe08",
+      "skillPath": "skills/rites-validate-config-coderabbit/SKILL.md",
+      "source": "famiglio/rites",
+      "sourceType": "github"
+    },
+    "rites-validate-config-lefthook": {
+      "commit": "f140c8a08e2e786e1aeb9f8fe58a78d2b1d0e54c",
+      "computedHash": "48015e4a36394559bf514d5dffe75aa3a236713139d1e8c970cb0732a588b21d",
+      "skillPath": "skills/rites-validate-config-lefthook/SKILL.md",
+      "source": "famiglio/rites",
+      "sourceType": "github"
+    },
+    "rites-validate-config-renovate": {
+      "commit": "f140c8a08e2e786e1aeb9f8fe58a78d2b1d0e54c",
+      "computedHash": "73e071c34d5fc0cb0d5b2f7d1fb858e0a90bf84bcf98969cc3d0e42490ac261c",
+      "skillPath": "skills/rites-validate-config-renovate/SKILL.md",
+      "source": "famiglio/rites",
+      "sourceType": "github"
+    },
+    "rites-validate-configs": {
+      "commit": "f140c8a08e2e786e1aeb9f8fe58a78d2b1d0e54c",
+      "computedHash": "35f30eca34cf231973b904808162fd09fa241d73be00e01be58fd276e260a09b",
+      "skillPath": "skills/rites-validate-configs/SKILL.md",
+      "source": "famiglio/rites",
+      "sourceType": "github"
+    },
+    "rites-validate-skills": {
+      "commit": "f140c8a08e2e786e1aeb9f8fe58a78d2b1d0e54c",
+      "computedHash": "9ea2dd830ca292f8f3d46fe4ca4f8db712833d1c72f6e438b10c8bcfa948cef5",
+      "skillPath": "skills/rites-validate-skills/SKILL.md",
+      "source": "famiglio/rites",
+      "sourceType": "github"
+    },
+    "spellbook-commitlint-config": {
+      "commit": "c99febaffe6aa4117068b3d47679054f5a63f4d2",
+      "computedHash": "3b8e774501269e7a5b5c75afd840a82377475e096dc69df6204a38d1372626eb",
+      "skillPath": "skills/spellbook-commitlint-config/SKILL.md",
+      "source": "famiglio/spellbook",
+      "sourceType": "github"
+    },
+    "spellbook-cspell-config": {
+      "commit": "c99febaffe6aa4117068b3d47679054f5a63f4d2",
+      "computedHash": "ae87251a7b9abbab6d2b1a0ee4cbcd28f9c5ad162f6c4456ce35ab98de6edd27",
+      "skillPath": "skills/spellbook-cspell-config/SKILL.md",
+      "source": "famiglio/spellbook",
+      "sourceType": "github"
+    },
+    "spellbook-cz-config": {
+      "commit": "c99febaffe6aa4117068b3d47679054f5a63f4d2",
+      "computedHash": "d594805994d48c08dc8af41c4d7825760e9f27070eed788ceaeb14f7a400f7c7",
+      "skillPath": "skills/spellbook-cz-config/SKILL.md",
+      "source": "famiglio/spellbook",
+      "sourceType": "github"
+    },
+    "spellbook-eslint-plugin": {
+      "commit": "c99febaffe6aa4117068b3d47679054f5a63f4d2",
+      "computedHash": "d174dfd61ef39976853ce4d429d15c8808cc5db2430ad3f8631d0fff2ab8f6ad",
+      "skillPath": "skills/spellbook-eslint-plugin/SKILL.md",
+      "source": "famiglio/spellbook",
+      "sourceType": "github"
+    },
+    "spellbook-git-config": {
+      "commit": "c99febaffe6aa4117068b3d47679054f5a63f4d2",
+      "computedHash": "b1e5831bc8b568b4db5c9c8f820ab9cdac0e98dcae0b6900f10662e41a605e41",
+      "skillPath": "skills/spellbook-git-config/SKILL.md",
+      "source": "famiglio/spellbook",
+      "sourceType": "github"
+    },
+    "spellbook-ide-config": {
+      "commit": "c99febaffe6aa4117068b3d47679054f5a63f4d2",
+      "computedHash": "a770322ab203a6d32d8a0907c86ec5bd44a8b3929ccb7673604b3360373fb7f9",
+      "skillPath": "skills/spellbook-ide-config/SKILL.md",
+      "source": "famiglio/spellbook",
+      "sourceType": "github"
+    },
+    "spellbook-prettier-config": {
+      "commit": "c99febaffe6aa4117068b3d47679054f5a63f4d2",
+      "computedHash": "8d85195a3661c98cbb2ff217ed4607b97b1a05871c32e93b8c44903ae0e4a407",
+      "skillPath": "skills/spellbook-prettier-config/SKILL.md",
+      "source": "famiglio/spellbook",
+      "sourceType": "github"
+    },
+    "spellbook-shared-spells": {
+      "commit": "c99febaffe6aa4117068b3d47679054f5a63f4d2",
+      "computedHash": "1212dd190a7572d9147f23140e9056eb8dc90d93a4d42015254f287b5c4fedb5",
+      "skillPath": "skills/spellbook-shared-spells/SKILL.md",
+      "source": "famiglio/spellbook",
+      "sourceType": "github"
+    },
+    "spellbook-typescript-config": {
+      "commit": "c99febaffe6aa4117068b3d47679054f5a63f4d2",
+      "computedHash": "6445b00d9ea69c1e75f1073e371b0e0cd9b62b98a6c24c7983d0a48f4ff73803",
+      "skillPath": "skills/spellbook-typescript-config/SKILL.md",
+      "source": "famiglio/spellbook",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
