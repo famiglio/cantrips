@@ -1,5 +1,11 @@
 # cantrips
 
+## 0.3.0
+
+### Minor Changes
+
+- [#13](https://github.com/famiglio/cantrips/pull/13) [`0979fcc`](https://github.com/famiglio/cantrips/commit/0979fcc263f46462d93b2bd2481f37c8c8e7fba4) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add the create-release composite action, which tags the version of the project and creates its GitHub release.
+
 ## 0.2.0
 
 ### Minor Changes
