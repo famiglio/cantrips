@@ -40,6 +40,7 @@
     "note:change": "pnpm run .cmd:changeset",
     "prepare": "pnpm run .cmd:lefthook install && pnpm run sync:fix:config:git",
     "sync:fix:config:git": "pnpm run .cmd:git config --local --replace-all include.path ../node_modules/@famiglio/git-config/.gitconfig \"@famiglio/git-config/\"",
+    "test": "bash actions/create-release/create-release.test.sh",
     "validate:config:lefthook": "pnpm run .cmd:lefthook validate",
     "validate:config:renovate": "pnpm run .cmd:renovate-config-validator --no-global .github/renovate.json5",
     "validate:configs": "pnpm run --parallel --no-bail \"/^validate:config:/\"",

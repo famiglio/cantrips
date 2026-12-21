@@ -8,6 +8,7 @@ Each action lives in its own folder in `actions/`, and you can use it from any w
 
 | Action                                                     | What it does                                                                            |
 | ---------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| [`create-release`](actions/create-release)                 | Tags the version of the project, and creates its GitHub release.                        |
 | [`install-coderabbit-cli`](actions/install-coderabbit-cli) | Installs the CodeRabbit CLI, with signature and checksum verification.                  |
 | [`setup-pnpm`](actions/setup-pnpm)                         | Sets up pnpm and Node.js in the versions of the project, and installs its dependencies. |
 

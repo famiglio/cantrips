@@ -12,8 +12,9 @@ Node.js and pnpm are only for the tools that check the whole repository. Their c
 - Check the types: `pnpm lint:types`
 - Check the configuration files: `pnpm validate:configs`
 - Check the agent skills: `pnpm validate:skills`
+- Test the scripts of the actions: `pnpm test` (needs `jq`)
 
-There are no tests. Do not run `pnpm commit`: it waits for a person. Write the message with `git commit -m`.
+Do not run `pnpm commit`: it waits for a person. Write the message with `git commit -m`.
 
 ## Layout
 
