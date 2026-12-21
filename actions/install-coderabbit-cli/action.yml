@@ -1,0 +1,37 @@
+name: Install CodeRabbit CLI
+description: Installs the CodeRabbit CLI, checks its signature and its checksums, and adds it to the PATH.
+author: Famiglio
+
+branding:
+  icon: download
+  color: purple
+
+inputs:
+  version:
+    description: The version of the CodeRabbit CLI to install.
+    required: false
+    # renovate: datasource=custom.coderabbit-cli depName=coderabbit-cli
+    default: 1.20261221.1
+  install-dir:
+    description: The folder to install the binary into. Defaults to $HOME/.local/bin.
+    required: false
+    default: ''
+
+outputs:
+  path:
+    description: The absolute path of the installed coderabbit binary.
+    value: ${{ steps.install.outputs.path }}
+  version:
+    description: The installed version.
+    value: ${{ steps.install.outputs.version }}
+
+runs:
+  using: composite
+  steps:
+    - name: Install CodeRabbit CLI
+      id: install
+      shell: bash
+      env:
+        CODERABBIT_VERSION: ${{ inputs.version }}
+        CODERABBIT_INSTALL_DIR: ${{ inputs.install-dir }}
+      run: bash "${{ github.action_path }}/install.sh"
