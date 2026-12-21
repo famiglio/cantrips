@@ -1,0 +1,47 @@
+name: Test Open Version PR
+
+on:
+  push:
+    branches: [main]
+  # Every pull request, with no path filter, so the check can be required.
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  # Cancel only superseded pull request runs: every push to main is checked.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# A pull request cannot use the private key of the GitHub App, so this checks
+# only that the action stops without it. release-actions.yml uses the action.
+jobs:
+  missing-inputs:
+    name: Refuse missing credentials
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Open the version pull request without credentials
+        id: open
+        continue-on-error: true
+        uses: $/actions/open-version-pr
+        with:
+          client-id: ''
+          private-key: ''
+          title: 'chore(release): version actions'
+
+      - name: Check that the action failed
+        env:
+          NUMBER: ${{ steps.open.outputs.number }}
+          OUTCOME: ${{ steps.open.outcome }}
+        run: |
+          set -euo pipefail
+          test "${OUTCOME}" = 'failure'
+          test -z "${NUMBER}"

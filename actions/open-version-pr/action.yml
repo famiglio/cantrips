@@ -1,0 +1,69 @@
+name: Open version pull request
+description: Opens or updates the version pull request of Changesets, with the token of a GitHub App.
+author: Famiglio
+
+branding:
+  icon: git-pull-request
+  color: purple
+
+inputs:
+  client-id:
+    description: The client ID of the GitHub App. It needs write access to the contents and the pull requests of the repository.
+    required: true
+  private-key:
+    description: The private key of the GitHub App.
+    required: true
+  title:
+    description: The title of the pull request, and the message of its commit. Follow Conventional Commits.
+    required: true
+  version-script:
+    description: The command that bumps the versions, writes the changelogs and removes the changesets.
+    required: false
+    default: pnpm bump:version
+
+outputs:
+  has-changesets:
+    description: Whether there were changesets, true or false.
+    value: ${{ steps.changesets.outputs.has-changesets }}
+  number:
+    description: The number of the pull request that was opened or updated. Empty when there were no changesets.
+    value: ${{ steps.changesets.outputs.pr-number }}
+
+runs:
+  using: composite
+  steps:
+    # It gets only whether the private key is there, and never the key.
+    - name: Check the inputs
+      shell: bash
+      env:
+        HAS_CLIENT_ID: ${{ inputs.client-id != '' }}
+        HAS_PRIVATE_KEY: ${{ inputs.private-key != '' }}
+        HAS_TITLE: ${{ inputs.title != '' }}
+      run: bash "${{ github.action_path }}/check-inputs.sh"
+
+    # A pull request opened with GITHUB_TOKEN starts no workflow, so its
+    # required checks would wait forever.
+    - name: Create the token of the GitHub App
+      id: app-token
+      uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+      with:
+        client-id: ${{ inputs.client-id }}
+        private-key: ${{ inputs.private-key }}
+        permission-contents: write
+        permission-pull-requests: write
+
+    # Does nothing without changesets. It pushes with the GitHub API, so the
+    # checkout does not need credentials.
+    - name: Open or update the version pull request
+      id: changesets
+      uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+      with:
+        github-token: ${{ steps.app-token.outputs.token }}
+        version-script: ${{ inputs.version-script }}
+        commit-message: ${{ inputs.title }}
+        pr-title: ${{ inputs.title }}
+        create-github-releases: false
+        push-git-tags: false
+      env:
+        # The changelog names the pull request and the author of each change.
+        GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
