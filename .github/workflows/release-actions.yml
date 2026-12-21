@@ -47,7 +47,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup pnpm
-        uses: ./actions/setup-pnpm
+        uses: $/actions/setup-pnpm
         with:
           # No cache: this job uses no file that another workflow has saved.
           cache: false
@@ -98,6 +98,6 @@ jobs:
 
       # Does nothing while changesets wait, or when the version has a release.
       - name: Tag the version and create the release
-        uses: ./actions/create-release
+        uses: $/actions/create-release
         with:
           token: ${{ github.token }}

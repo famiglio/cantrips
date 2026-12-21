@@ -42,7 +42,7 @@ jobs:
 
       # The action of this repository, to check it before a caller uses it.
       - name: Setup pnpm
-        uses: ./actions/setup-pnpm
+        uses: $/actions/setup-pnpm
         with:
           cache: ${{ matrix.cache }}
           install: ${{ matrix.install }}
@@ -78,7 +78,7 @@ jobs:
       - name: Setup pnpm with a typo
         id: typo
         continue-on-error: true
-        uses: ./actions/setup-pnpm
+        uses: $/actions/setup-pnpm
         with:
           cache: flase
 

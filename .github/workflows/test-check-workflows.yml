@@ -1,0 +1,63 @@
+name: Test Check Workflows
+
+on:
+  push:
+    branches: [main]
+  # Every pull request, with no path filter, so the check can be required.
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  # Cancel only superseded pull request runs: every push to main is checked.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  bad-workflow:
+    name: Refuse a workflow with ${{ matrix.problem }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Only actionlint reports this one.
+          - problem: a mistake
+            step: 'run: echo hello, shell: fish-and-chips'
+          # Only zizmor reports this one.
+          - problem: an unpinned action
+            step: 'uses: actions/setup-node@v7'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Write the bad workflow
+        env:
+          STEP: ${{ matrix.step }}
+        run: |
+          cat > .github/workflows/bad.yml << EOF_BAD
+          name: Bad
+          on: push
+          permissions: {}
+          jobs:
+            bad:
+              name: Bad
+              runs-on: ubuntu-latest
+              steps:
+                - { ${STEP} }
+          EOF_BAD
+
+      - name: Check the workflows
+        id: check
+        continue-on-error: true
+        uses: $/actions/check-workflows
+
+      - name: Check that the action failed
+        env:
+          OUTCOME: ${{ steps.check.outcome }}
+        run: test "${OUTCOME}" = 'failure'

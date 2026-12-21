@@ -31,7 +31,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup pnpm
-        uses: ./actions/setup-pnpm
+        uses: $/actions/setup-pnpm
 
       # The steps run one after the other: a failed step skips the next ones.
       - name: Lint

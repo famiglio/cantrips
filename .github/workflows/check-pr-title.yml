@@ -31,7 +31,7 @@ jobs:
           fetch-depth: 0
 
       - name: Setup pnpm
-        uses: ./actions/setup-pnpm
+        uses: $/actions/setup-pnpm
 
       # A squash merge turns the title into the commit message: check it with
       # the same Commitlint configuration as the commit-msg hook. The title goes

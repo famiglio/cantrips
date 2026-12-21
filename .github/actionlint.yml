@@ -1,0 +1,9 @@
+# Configuration for actionlint.
+# Documentation: https://github.com/rhysd/actionlint/blob/main/docs/config.md
+paths:
+  .github/workflows/**/*.yml:
+    ignore:
+      # actionlint 1.7.12 does not know "$/", the syntax of GitHub for an action
+      # of the same repository. Remove once it does:
+      # https://github.com/rhysd/actionlint/issues/711
+      - 'specifying action "\$/actions/.+" in invalid format because ref is missing'
