@@ -1,0 +1,44 @@
+name: Setup pnpm
+description: Sets up pnpm and Node.js in the versions of the project, and installs its dependencies.
+author: Famiglio
+
+branding:
+  icon: package
+  color: purple
+
+inputs:
+  cache:
+    description: Whether to restore and save the pnpm store. Set it to false in a job that has secrets or publishes.
+    required: false
+    default: 'true'
+  install:
+    description: Whether to install the dependencies, with the lock file as it is.
+    required: false
+    default: 'true'
+
+runs:
+  using: composite
+  steps:
+    - name: Check the inputs
+      shell: bash
+      env:
+        INPUT_CACHE: ${{ inputs.cache }}
+        INPUT_INSTALL: ${{ inputs.install }}
+      run: bash "${{ github.action_path }}/check-inputs.sh"
+
+    # Installs the pnpm version of packageManager in package.json.
+    - name: Setup pnpm
+      uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+    - name: Setup Node.js
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version-file: .nvmrc
+        cache: ${{ inputs.cache == 'true' && 'pnpm' || '' }}
+        # Without this, setup-node can still turn on a cache by itself.
+        package-manager-cache: ${{ inputs.cache == 'true' }}
+
+    - name: Install dependencies
+      if: inputs.install == 'true'
+      shell: bash
+      run: pnpm install --frozen-lockfile
