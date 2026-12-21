@@ -1,5 +1,11 @@
 # cantrips
 
+## 0.4.0
+
+### Minor Changes
+
+- [#17](https://github.com/famiglio/cantrips/pull/17) [`5b2f65f`](https://github.com/famiglio/cantrips/commit/5b2f65f66d185f4cceb916d9ecd912e6de03fe8a) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add the check-workflows composite action, which finds mistakes and security problems in GitHub Actions workflows and composite actions.
+
 ## 0.3.0
 
 ### Minor Changes
