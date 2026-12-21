@@ -1,5 +1,11 @@
 # cantrips
 
+## 0.5.0
+
+### Minor Changes
+
+- [#20](https://github.com/famiglio/cantrips/pull/20) [`752d951`](https://github.com/famiglio/cantrips/commit/752d951a3a3bec719a86d30b3e1117a1993b4ed4) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add the open-version-pr composite action, which opens or updates the version pull request of Changesets with the token of a GitHub App.
+
 ## 0.4.0
 
 ### Minor Changes
