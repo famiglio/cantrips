@@ -25,6 +25,8 @@ Do not report a vulnerability in a public issue. Follow the [security policy](SE
 | `lint+fmt:fix`        | Runs `lint:fix` and `fmt:fix`                                                            | Yes           |
 | `validate:configs`    | Checks the configuration of Lefthook and Renovate. It downloads Renovate, which is large | No            |
 | `validate:skills`     | Checks the agent skills against the Agent Skills specification                           | No            |
+| `note:change`         | Asks what changed, and writes a changeset                                                | Yes           |
+| `bump:version`        | Bumps the version and the changelog from the changesets, then formats them               | Yes           |
 | `sync:fix:config:git` | Adds the shared Git configuration to this clone. `pnpm install` runs it                  | Yes           |
 | `commit`              | Asks questions, and writes the commit message                                            | No            |
 
@@ -47,6 +49,18 @@ Each pull request runs the same scripts as your computer:
 | PR title     | Commitlint on the title, and `lint:commit`                |
 
 The rules in `.github/rulesets/protect-default-branch.json` require the three checks, and allow only a squash merge. To change a rule, change the file in a pull request first. An administrator then applies it on GitHub.
+
+## Release
+
+The `release-actions.yml` workflow versions and releases the repository:
+
+1. Add a changeset to your pull request with `pnpm note:change`, and choose the bump: patch for a fix, minor for a new action or option, major for a breaking change.
+2. After the merge, the workflow opens a version pull request that bumps `package.json` and writes `CHANGELOG.md`.
+3. A person reads the changelog and merges it. The workflow then creates the `v<version>` tag and the GitHub release.
+
+The workflow needs the `RELEASE_APP_CLIENT_ID` variable, the `RELEASE_APP_PRIVATE_KEY` secret and the `release` environment, which hold the token of the famiglio-herald GitHub App.
+
+Pin an action by tag (`@v0.1.0`) or, when a workflow handles secrets, by commit SHA.
 
 ## Make a change
 
