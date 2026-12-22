@@ -1,0 +1,60 @@
+name: Test Create Herald Token
+
+on:
+  push:
+    branches: [main]
+  # Every pull request, with no path filter, so the check can be required.
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  # Cancel only superseded pull request runs: every push to main is checked.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+# Herald gives a token only to a run in the release environment, on the
+# default branch. release-actions.yml uses the action for real.
+jobs:
+  script:
+    name: Create Herald token script
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # With a fake curl, so it calls neither GitHub nor Herald.
+      - name: Test
+        run: bash actions/create-herald-token/create-herald-token.test.sh
+
+  no-id-token:
+    name: Refuse a job without id-token
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Get a token without id-token write
+        id: herald
+        continue-on-error: true
+        uses: $/actions/create-herald-token
+        with:
+          url: https://herald.example.com
+
+      - name: Check that the action failed
+        env:
+          OUTCOME: ${{ steps.herald.outcome }}
+          TOKEN: ${{ steps.herald.outputs.token }}
+        run: |
+          set -euo pipefail
+          test "${OUTCOME}" = 'failure'
+          test -z "${TOKEN}"
