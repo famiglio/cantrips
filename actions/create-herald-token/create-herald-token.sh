@@ -74,8 +74,14 @@ fi
 
 token="$(jq --raw-output '.token // empty' "${work}/herald.json" 2> /dev/null || true)"
 expires="$(jq --raw-output '.expires_at // empty' "${work}/herald.json" 2> /dev/null || true)"
-if ! [[ "${token}" =~ ^[A-Za-z0-9_]+$ ]] || ! [[ "${expires}" =~ ^[0-9T:.Z+-]+$ ]]; then
-  echo '::error::Herald answered 200 without a valid token. Check the version of Herald.'
+# Any visible characters, so a new format of GitHub tokens still works, but
+# no space or new line, which could add another output.
+if [ -z "${token}" ] || [ "${#token}" -gt 4096 ] || ! [[ "${token}" =~ ^[[:graph:]]+$ ]]; then
+  echo "::error::Herald answered 200, but its token is empty, too long, or has a space or a new line (${#token} characters). Check the version of Herald."
+  exit 1
+fi
+if ! [[ "${expires}" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9:.]+(Z|[+-][0-9:]+)$ ]]; then
+  echo '::error::Herald answered 200, but its expires_at is not a date and time. Check the version of Herald.'
   exit 1
 fi
 echo "::add-mask::${token}"

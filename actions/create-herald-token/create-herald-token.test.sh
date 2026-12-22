@@ -146,9 +146,23 @@ run FAKE_HERALD_DOWN=1
 check 'exits 1' test "${code}" = 1
 check 'names the address' has log.txt 'Herald did not answer at https://herald.example.com.'
 
-case_of 'refuses an answer without a valid token'
-run FAKE_HERALD_BODY='{"token":"ghs_x\nfake=1","expires_at":"2026-12-22T16:00:00Z"}'
+case_of 'accepts a token with other visible characters'
+run FAKE_HERALD_BODY='{"token":"ghs_a.b-c~d+e/f=","expires_at":"2026-12-22T16:00:00+00:00"}'
+check 'exits 0' test "${code}" = 0
+check 'writes the outputs' test "$(paste --serial --delimiters=, output.txt)" = 'token=ghs_a.b-c~d+e/f=,expires-at=2026-12-22T16:00:00+00:00'
+
+for bad in '"ghs_x\nfake=1"' '"ghs_x fake"' '""' 'null'; do
+  case_of "refuses the token ${bad}"
+  run FAKE_HERALD_BODY="{\"token\":${bad},\"expires_at\":\"2026-12-22T16:00:00Z\"}"
+  check 'exits 1' test "${code}" = 1
+  check 'names the token' has log.txt 'its token is empty, too long, or has a space or a new line'
+  check 'writes no output' test ! -s output.txt
+done
+
+case_of 'refuses an expires_at that is not a date'
+run FAKE_HERALD_BODY='{"token":"ghs_ok","expires_at":"soon\nfake=1"}'
 check 'exits 1' test "${code}" = 1
+check 'names expires_at' has log.txt 'its expires_at is not a date and time'
 check 'writes no output' test ! -s output.txt
 
 if [ "${failures}" -gt 0 ]; then
