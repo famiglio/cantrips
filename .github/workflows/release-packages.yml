@@ -1,9 +1,13 @@
-name: Release Actions
+name: Release Packages
 
 # 1. After each push to main, the version job opens or updates the version pull
 #    request when .changeset/ has changesets.
 # 2. When a person merges that pull request, the release job tags the version
 #    and creates the GitHub release.
+#
+# Both jobs get a token of famiglio-herald from Herald, with the OIDC token of
+# the job, so this repository has no private key. Herald gives it only to a run
+# on main, in the release environment.
 #
 # Nothing goes to a registry: a caller pins an action by tag or commit SHA.
 # CONTRIBUTING.md#release has the whole flow.
@@ -26,14 +30,18 @@ concurrency:
 env:
   # The Git hooks are not needed in CI.
   LEFTHOOK: 0
+  # The address of Herald, and the audience of the OIDC token.
+  HERALD_URL: https://herald-virid.vercel.app
 
 jobs:
   version:
     name: Version actions
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    # Has the client ID and the private key of famiglio-herald.
     environment: release
+    permissions:
+      contents: read
+      id-token: write # To prove the identity of the run to Herald.
     # Two runs must not write the same branch. The newest one has every
     # changeset, so it can take the place of one that waits.
     concurrency:
@@ -52,21 +60,35 @@ jobs:
           # No cache: this job uses no file that another workflow has saved.
           cache: false
 
+      - name: Get a token from Herald
+        id: herald
+        uses: $/actions/create-herald-token
+        with:
+          url: ${{ env.HERALD_URL }}
+
       # Does nothing without changesets.
       - name: Open or update the version pull request
         uses: $/actions/open-version-pr
         with:
-          client-id: ${{ vars.RELEASE_APP_CLIENT_ID }}
-          private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
+          token: ${{ steps.herald.outputs.token }}
           title: 'chore(release): version actions'
+
+      # A composite action has no cleanup of its own. Keep this step last.
+      - name: Revoke the token
+        if: always() && steps.herald.outputs.token != ''
+        env:
+          GH_TOKEN: ${{ steps.herald.outputs.token }}
+        run: gh api --method DELETE /installation/token
 
   release:
     name: Tag and release
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    environment: release
     permissions:
-      contents: write # To create the tag and the release.
+      contents: read
+      id-token: write # To prove the identity of the run to Herald.
     # One release at a time, so two pushes cannot race to tag the same version.
     concurrency:
       group: ${{ github.workflow }}-release
@@ -78,8 +100,22 @@ jobs:
         with:
           persist-credentials: false
 
+      - name: Get a token from Herald
+        id: herald
+        uses: $/actions/create-herald-token
+        with:
+          url: ${{ env.HERALD_URL }}
+
       # Does nothing while changesets wait, or when the version has a release.
+      # The token of the app writes the tag, so the tag can start workflows.
       - name: Tag the version and create the release
         uses: $/actions/create-release
         with:
-          token: ${{ github.token }}
+          token: ${{ steps.herald.outputs.token }}
+
+      # A composite action has no cleanup of its own. Keep this step last.
+      - name: Revoke the token
+        if: always() && steps.herald.outputs.token != ''
+        env:
+          GH_TOKEN: ${{ steps.herald.outputs.token }}
+        run: gh api --method DELETE /installation/token

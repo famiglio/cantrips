@@ -54,13 +54,13 @@ The rules in `.github/rulesets/protect-default-branch.json` require the four che
 
 ## Release
 
-The `release-actions.yml` workflow versions and releases the repository:
+The `release-packages.yml` workflow versions and releases the repository:
 
 1. Add a changeset to your pull request with `pnpm note:change`, and choose the bump: patch for a fix, minor for a new action or option, major for a breaking change.
 2. After the merge, the workflow opens a version pull request that bumps `package.json` and writes `CHANGELOG.md`.
 3. A person reads the changelog and merges it. The workflow then creates the `v<version>` tag and the GitHub release.
 
-The workflow needs the `RELEASE_APP_CLIENT_ID` variable, the `RELEASE_APP_PRIVATE_KEY` secret and the `release` environment, which hold the token of the famiglio-herald GitHub App.
+Both jobs run in the `release` environment, and get a token of the famiglio-herald GitHub App from [Herald](https://github.com/famiglio/herald) with the `create-herald-token` action. The repository needs no private key. Herald gives the token only to a run on `main`, after a push or a manual start.
 
 Pin an action by tag (`@v0.1.0`) or, when a workflow handles secrets, by commit SHA.
 
