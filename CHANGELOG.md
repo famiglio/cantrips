@@ -1,5 +1,11 @@
 # cantrips
 
+## 0.6.1
+
+### Patch Changes
+
+- [#29](https://github.com/famiglio/cantrips/pull/29) [`830ff24`](https://github.com/famiglio/cantrips/commit/830ff24df2b4ae0410a2619691d832770f5720bd) Thanks [@dcdavidev](https://github.com/dcdavidev)! - `create-herald-token` accepts a token with any visible characters, so a new format of GitHub tokens works. It still refuses a token with a space or a new line, and its errors say which field of the answer of Herald is wrong.
+
 ## 0.6.0
 
 ### Minor Changes
