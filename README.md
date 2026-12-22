@@ -1,6 +1,6 @@
 # cantrips
 
-![The word cantrips, drawn as a pipeline that ends in a spark.](assets/banner.svg)
+![famiglio/cantrips: a green and gold owl, next to the name cantrips and the words "Minor spells for your CI/CD pipelines."](assets/banner.png)
 
 Minor spells for your CI/CD pipelines. Reusable GitHub Actions for the Famiglio ecosystem.
 
