@@ -27,6 +27,14 @@ steps:
 
 Pin `@main` to a commit SHA when the workflow handles secrets.
 
+## Agent skills
+
+Coding agents can learn to add these actions to a workflow with the [cantrips agent skills](skills/README.md):
+
+```sh
+npx skills add famiglio/cantrips
+```
+
 ## Set up
 
 1. Install Node.js in the version of `.nvmrc`, and [pnpm](https://pnpm.io/installation).
