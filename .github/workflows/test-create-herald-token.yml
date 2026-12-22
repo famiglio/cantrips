@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # Herald gives a token only to a run in the release environment, on the
-# default branch. release-actions.yml uses the action for real.
+# default branch. release-packages.yml uses the action for real.
 jobs:
   script:
     name: Create Herald token script

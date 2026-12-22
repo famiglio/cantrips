@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # A pull request cannot use the private key of the GitHub App, so this checks
-# only that the action stops without it. release-actions.yml uses the action.
+# only that the action stops without it. release-packages.yml uses the action.
 jobs:
   missing-inputs:
     name: Refuse missing credentials
