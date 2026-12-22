@@ -66,7 +66,7 @@ Pin an action by tag (`@v0.1.0`) or, when a workflow handles secrets, by commit 
 
 ## Make a change
 
-- Add an action as a folder of `actions/`, with an `action.yml`, its scripts and a README. Add it to the table of the root README.
+- Add an action as a folder of `actions/`, with an `action.yml`, its scripts and a README. Add it to the table of the root README, and add its skill to `skills/`.
 - In a workflow, call an action of this repository with `$/actions/<name>`, not `./actions/<name>`: it always comes from the commit of the workflow.
 - Follow the [standards](docs/standards/). They are exact copies from [Famiglio Rede](https://github.com/famiglio/rede), so do not edit them. Write a change for this project in `docs/standards/<standard>.local.md`.
 - Before you open a pull request, run `pnpm lint+fmt:check` and `pnpm lint:types`.

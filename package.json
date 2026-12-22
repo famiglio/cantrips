@@ -44,7 +44,7 @@
     "validate:config:lefthook": "pnpm run .cmd:lefthook validate",
     "validate:config:renovate": "pnpm run .cmd:renovate-config-validator --no-global .github/renovate.json5",
     "validate:configs": "pnpm run --parallel --no-bail \"/^validate:config:/\"",
-    "validate:skills": "pnpm exec rites validate skills .agents/skills"
+    "validate:skills": "pnpm exec rites validate skills skills .agents/skills"
   },
   "devDependencies": {
     "@changesets/changelog-github": "^2.0.1",
