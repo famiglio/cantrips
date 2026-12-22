@@ -2,7 +2,7 @@
 
 Opens the version pull request of [Changesets](https://github.com/changesets/changesets), or updates the one that is open. It does nothing when `.changeset/` has no changesets.
 
-It uses the token of a GitHub App, because a pull request opened with `github.token` starts no workflow, and its required checks would wait forever. The commit goes through the GitHub API, so it is signed.
+It uses the token of a GitHub App, because a pull request opened with `github.token` starts no workflow, and its required checks would wait forever. Give it a token from [create-herald-token](../create-herald-token), or the client ID and the private key of your own app. The commit goes through the GitHub API, so it is signed.
 
 It publishes nothing and creates no tag. After the merge, [create-release](../create-release) does that.
 
@@ -41,16 +41,34 @@ jobs:
 
 Pin `@main` to a commit SHA: these actions run in a job that has a private key.
 
+With [create-herald-token](../create-herald-token), the repository needs no private key. Pass `token` instead of `client-id` and `private-key`:
+
+```yaml
+- name: Get a token from Herald
+  id: herald
+  uses: famiglio/cantrips/actions/create-herald-token@main
+  with:
+    url: https://herald-virid.vercel.app
+
+- uses: famiglio/cantrips/actions/open-version-pr@main
+  with:
+    token: ${{ steps.herald.outputs.token }}
+    title: 'chore(release): version packages'
+```
+
+The README of create-herald-token has the whole job, with the permissions and the last step that revokes the token.
+
 ## Inputs
 
 | Input            | Required | Default             | What it does                                                          |
 | ---------------- | -------- | ------------------- | --------------------------------------------------------------------- |
-| `client-id`      | Yes      |                     | The client ID of the GitHub App.                                      |
-| `private-key`    | Yes      |                     | The private key of the GitHub App.                                    |
+| `token`          | No       |                     | A token, such as the output of create-herald-token.                   |
+| `client-id`      | No       |                     | The client ID of the GitHub App.                                      |
+| `private-key`    | No       |                     | The private key of the GitHub App.                                    |
 | `title`          | Yes      |                     | The title of the pull request, and the message of its commit.         |
 | `version-script` | No       | `pnpm bump:version` | Bumps the versions, writes the changelogs and removes the changesets. |
 
-An action cannot read `vars` or `secrets`, so the workflow passes them. The action fails with a clear message when a required input is empty.
+Give `token`, or both `client-id` and `private-key`. The action fails with a clear message when none is given, when both are, or when only half of the app pair is there, and when `title` is empty. An action cannot read `vars` or `secrets`, so the workflow passes them.
 
 ## Outputs
 

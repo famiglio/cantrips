@@ -1,0 +1,32 @@
+name: Create Herald token
+description: Gets a short-lived token of the famiglio-herald GitHub App from Herald, for the repository of the run only, with the OIDC token of the job.
+author: Famiglio
+
+branding:
+  icon: key
+  color: purple
+
+inputs:
+  url:
+    description: The https address of Herald, without a path, such as https://herald.example.com. It is also the audience of the OIDC token.
+    required: true
+
+outputs:
+  token:
+    description: The token, with contents write and pull requests write on the repository of the run. It lives one hour; revoke it in the last step of the job.
+    value: ${{ steps.herald.outputs.token }}
+  expires-at:
+    description: When the token expires, such as 2026-12-22T15:00:00Z.
+    value: ${{ steps.herald.outputs.expires-at }}
+
+runs:
+  using: composite
+  steps:
+    # The job needs "id-token: write". The script masks both tokens before
+    # it writes anything else.
+    - name: Get the token from Herald
+      id: herald
+      shell: bash
+      env:
+        HERALD_URL: ${{ inputs.url }}
+      run: bash "${{ github.action_path }}/create-herald-token.sh"

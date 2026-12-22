@@ -7,6 +7,7 @@
 | Skill                                                                                             | Use it to                                             |
 | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
 | [`cantrips-configure-check-workflows`](cantrips-configure-check-workflows/SKILL.md)               | Run actionlint and zizmor on each pull request        |
+| [`cantrips-configure-create-herald-token`](cantrips-configure-create-herald-token/SKILL.md)       | Get a token of famiglio-herald from Herald            |
 | [`cantrips-configure-create-release`](cantrips-configure-create-release/SKILL.md)                 | Tag the version and create its GitHub release         |
 | [`cantrips-configure-install-coderabbit-cli`](cantrips-configure-install-coderabbit-cli/SKILL.md) | Install a verified CodeRabbit CLI in a job            |
 | [`cantrips-configure-open-version-pr`](cantrips-configure-open-version-pr/SKILL.md)               | Open the version pull request of Changesets           |
