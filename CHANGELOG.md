@@ -1,5 +1,19 @@
 # cantrips
 
+## 0.6.1
+
+### Patch Changes
+
+- [#29](https://github.com/famiglio/cantrips/pull/29) [`830ff24`](https://github.com/famiglio/cantrips/commit/830ff24df2b4ae0410a2619691d832770f5720bd) Thanks [@dcdavidev](https://github.com/dcdavidev)! - `create-herald-token` accepts a token with any visible characters, so a new format of GitHub tokens works. It still refuses a token with a space or a new line, and its errors say which field of the answer of Herald is wrong.
+
+## 0.6.0
+
+### Minor Changes
+
+- [#25](https://github.com/famiglio/cantrips/pull/25) [`a89aceb`](https://github.com/famiglio/cantrips/commit/a89acebd7e93bb261f086fa509db00e7b44dcf25) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add agent skills, one for each action, which add it to the workflows of a project. Install them with `npx skills add famiglio/cantrips`.
+
+- [#27](https://github.com/famiglio/cantrips/pull/27) [`9d7c96a`](https://github.com/famiglio/cantrips/commit/9d7c96aea244850c2eba24a75a9d6b860192b0f5) Thanks [@dcdavidev](https://github.com/dcdavidev)! - Add the `create-herald-token` action, which gets a token of the famiglio-herald GitHub App from Herald with the OIDC token of the job, so the repository needs no private key. `open-version-pr` takes this token in its new `token` input, instead of `client-id` and `private-key`, which still work.
+
 ## 0.5.0
 
 ### Minor Changes

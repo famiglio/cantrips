@@ -1,21 +1,37 @@
 #!/usr/bin/env bash
-# Stops when a required input of open-version-pr is empty: GitHub does not check
-# "required", and an empty secret gives an unclear error later.
-# The caller sets HAS_CLIENT_ID, HAS_PRIVATE_KEY and HAS_TITLE to true or false.
+# Stops when the inputs of open-version-pr are empty or do not fit together:
+# GitHub does not check "required", and an empty secret gives an unclear error
+# later. It takes a token, or both the client ID and the private key of the
+# GitHub App, and never a mix.
+# The caller sets HAS_TOKEN, HAS_CLIENT_ID, HAS_PRIVATE_KEY and HAS_TITLE to
+# true or false.
 set -euo pipefail
 
 missing=0
 
-check_present() {
-  local name="$1" present="$2" hint="$3"
-  if [ "${present}" != 'true' ]; then
-    echo "::error::The input '${name}' of open-version-pr is empty. ${hint}"
-    missing=1
-  fi
+fail() {
+  echo "::error::$1"
+  missing=1
 }
 
-check_present client-id "${HAS_CLIENT_ID:-}" 'Check the variable, and the environment of the job.'
-check_present private-key "${HAS_PRIVATE_KEY:-}" 'Check the secret, and the environment of the job.'
-check_present title "${HAS_TITLE:-}" 'Use a title such as "chore(release): version packages".'
+token="${HAS_TOKEN:-false}"
+client_id="${HAS_CLIENT_ID:-false}"
+private_key="${HAS_PRIVATE_KEY:-false}"
+
+if [ "${token}" = 'true' ]; then
+  if [ "${client_id}" = 'true' ] || [ "${private_key}" = 'true' ]; then
+    fail "Give open-version-pr the input 'token', or 'client-id' and 'private-key', and not both."
+  fi
+elif [ "${client_id}" = 'true' ] && [ "${private_key}" != 'true' ]; then
+  fail "The input 'private-key' of open-version-pr is empty. Check the secret, and the environment of the job."
+elif [ "${client_id}" != 'true' ] && [ "${private_key}" = 'true' ]; then
+  fail "The input 'client-id' of open-version-pr is empty. Check the variable, and the environment of the job."
+elif [ "${client_id}" != 'true' ]; then
+  fail "Give open-version-pr the input 'token', such as the output of create-herald-token, or 'client-id' and 'private-key'. If you gave them, check the secret, the variable, and the environment of the job."
+fi
+
+if [ "${HAS_TITLE:-false}" != 'true' ]; then
+  fail "The input 'title' of open-version-pr is empty. Use a title such as \"chore(release): version packages\"."
+fi
 
 exit "${missing}"

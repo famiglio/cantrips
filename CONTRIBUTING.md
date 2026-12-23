@@ -50,23 +50,23 @@ Each pull request runs these checks, most of them with the same scripts as your 
 | PR title     | Commitlint on the title, and `lint:commit`                                    |
 | Workflows    | actionlint and zizmor, with the `check-workflows` action. No script runs them |
 
-The rules in `.github/rulesets/protect-default-branch.json` require the four checks, and allow only a squash merge. To change a rule, change the file in a pull request first. An administrator then applies it on GitHub.
+The rules in `.github/rulesets/protect-default-branch.json` require the four checks, and allow only a squash merge. The rules in `.github/rulesets/protect-version-tags.json` block moving or deleting a `v*` tag. To change a rule, change the file in a pull request first. An administrator then applies it on GitHub.
 
 ## Release
 
-The `release-actions.yml` workflow versions and releases the repository:
+The `release-packages.yml` workflow versions and releases the repository:
 
 1. Add a changeset to your pull request with `pnpm note:change`, and choose the bump: patch for a fix, minor for a new action or option, major for a breaking change.
 2. After the merge, the workflow opens a version pull request that bumps `package.json` and writes `CHANGELOG.md`.
 3. A person reads the changelog and merges it. The workflow then creates the `v<version>` tag and the GitHub release.
 
-The workflow needs the `RELEASE_APP_CLIENT_ID` variable, the `RELEASE_APP_PRIVATE_KEY` secret and the `release` environment, which hold the token of the famiglio-herald GitHub App.
+Both jobs run in the `release` environment, and get a token of the famiglio-herald GitHub App from [Herald](https://github.com/famiglio/herald) with the `create-herald-token` action. The repository needs no private key. Herald gives the token only to a run on `main`, after a push or a manual start.
 
 Pin an action by tag (`@v0.1.0`) or, when a workflow handles secrets, by commit SHA.
 
 ## Make a change
 
-- Add an action as a folder of `actions/`, with an `action.yml`, its scripts and a README. Add it to the table of the root README.
+- Add an action as a folder of `actions/`, with an `action.yml`, its scripts and a README. Add it to the table of the root README, and add its skill to `skills/`.
 - In a workflow, call an action of this repository with `$/actions/<name>`, not `./actions/<name>`: it always comes from the commit of the workflow.
 - Follow the [standards](docs/standards/). They are exact copies from [Famiglio Rede](https://github.com/famiglio/rede), so do not edit them. Write a change for this project in `docs/standards/<standard>.local.md`.
 - Before you open a pull request, run `pnpm lint+fmt:check` and `pnpm lint:types`.

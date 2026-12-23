@@ -1,6 +1,6 @@
 {
   "name": "cantrips",
-  "version": "0.5.0",
+  "version": "0.6.1",
   "private": true,
   "description": "Reusable composite GitHub Actions for the Famiglio ecosystem.",
   "repository": {
@@ -40,11 +40,11 @@
     "note:change": "pnpm run .cmd:changeset",
     "prepare": "pnpm run .cmd:lefthook install && pnpm run sync:fix:config:git",
     "sync:fix:config:git": "pnpm run .cmd:git config --local --replace-all include.path ../node_modules/@famiglio/git-config/.gitconfig \"@famiglio/git-config/\"",
-    "test": "bash actions/create-release/create-release.test.sh",
+    "test": "bash actions/create-release/create-release.test.sh && bash actions/create-herald-token/create-herald-token.test.sh && bash actions/open-version-pr/check-inputs.test.sh",
     "validate:config:lefthook": "pnpm run .cmd:lefthook validate",
     "validate:config:renovate": "pnpm run .cmd:renovate-config-validator --no-global .github/renovate.json5",
     "validate:configs": "pnpm run --parallel --no-bail \"/^validate:config:/\"",
-    "validate:skills": "pnpm exec rites validate skills .agents/skills"
+    "validate:skills": "pnpm exec rites validate skills skills .agents/skills"
   },
   "devDependencies": {
     "@changesets/changelog-github": "^2.0.1",

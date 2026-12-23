@@ -21,6 +21,7 @@ Do not run `pnpm commit`: it waits for a person. Write the message with `git com
 - `actions/<name>/action.yml`: the inputs, the outputs and the steps of the action.
 - `actions/<name>/README.md`: how to use it, with an example.
 - `actions/<name>/*.sh`: the shell steps, called with `${{ github.action_path }}`.
+- `skills/cantrips-configure-<name>/SKILL.md`: the agent skill that adds the action to a workflow.
 
 An action that downloads a tool must pin its version, verify its checksum or signature, and fail with a clear message on an unsupported platform.
 

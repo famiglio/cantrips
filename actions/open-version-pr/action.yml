@@ -1,5 +1,5 @@
 name: Open version pull request
-description: Opens or updates the version pull request of Changesets, with the token of a GitHub App.
+description: Opens or updates the version pull request of Changesets, with the token of a GitHub App or of Herald.
 author: Famiglio
 
 branding:
@@ -7,12 +7,18 @@ branding:
   color: purple
 
 inputs:
+  token:
+    description: A token with write access to the contents and the pull requests, such as the output of create-herald-token. Give it, or both client-id and private-key.
+    required: false
+    default: ''
   client-id:
-    description: The client ID of the GitHub App. It needs write access to the contents and the pull requests of the repository.
-    required: true
+    description: The client ID of the GitHub App. It needs write access to the contents and the pull requests of the repository. Give it with private-key, or give token.
+    required: false
+    default: ''
   private-key:
-    description: The private key of the GitHub App.
-    required: true
+    description: The private key of the GitHub App. Give it with client-id, or give token.
+    required: false
+    default: ''
   title:
     description: The title of the pull request, and the message of its commit. Follow Conventional Commits.
     required: true
@@ -32,10 +38,12 @@ outputs:
 runs:
   using: composite
   steps:
-    # It gets only whether the private key is there, and never the key.
+    # It gets only whether the token and the private key are there, and never
+    # their values.
     - name: Check the inputs
       shell: bash
       env:
+        HAS_TOKEN: ${{ inputs.token != '' }}
         HAS_CLIENT_ID: ${{ inputs.client-id != '' }}
         HAS_PRIVATE_KEY: ${{ inputs.private-key != '' }}
         HAS_TITLE: ${{ inputs.title != '' }}
@@ -45,6 +53,7 @@ runs:
     # required checks would wait forever.
     - name: Create the token of the GitHub App
       id: app-token
+      if: inputs.token == ''
       uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
       with:
         client-id: ${{ inputs.client-id }}
@@ -58,7 +67,7 @@ runs:
       id: changesets
       uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
       with:
-        github-token: ${{ steps.app-token.outputs.token }}
+        github-token: ${{ inputs.token || steps.app-token.outputs.token }}
         version-script: ${{ inputs.version-script }}
         commit-message: ${{ inputs.title }}
         pr-title: ${{ inputs.title }}
@@ -66,4 +75,4 @@ runs:
         push-git-tags: false
       env:
         # The changelog names the pull request and the author of each change.
-        GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+        GITHUB_TOKEN: ${{ inputs.token || steps.app-token.outputs.token }}

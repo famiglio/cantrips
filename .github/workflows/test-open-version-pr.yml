@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # A pull request cannot use the private key of the GitHub App, so this checks
-# only that the action stops without it. release-actions.yml uses the action.
+# only that the action stops without it. release-packages.yml uses the action.
 jobs:
   missing-inputs:
     name: Refuse missing credentials
@@ -44,4 +44,62 @@ jobs:
         run: |
           set -euo pipefail
           test "${OUTCOME}" = 'failure'
+          test -z "${NUMBER}"
+
+  token-and-app:
+    name: Refuse a token with the app inputs
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Open the version pull request with both credentials
+        id: open
+        continue-on-error: true
+        uses: $/actions/open-version-pr
+        with:
+          token: not-a-real-token
+          client-id: not-a-real-client-id
+          private-key: not-a-real-key
+          title: 'chore(release): version actions'
+
+      - name: Check that the action failed
+        env:
+          OUTCOME: ${{ steps.open.outcome }}
+        run: test "${OUTCOME}" = 'failure'
+
+  token:
+    name: Accept a token
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # Without changesets the action opens nothing, so the read-only token of
+      # the job is enough.
+      - name: Remove the changesets
+        run: find .changeset -name '*.md' ! -name README.md -delete
+
+      - name: Open the version pull request with a token
+        id: open
+        uses: $/actions/open-version-pr
+        with:
+          token: ${{ github.token }}
+          title: 'chore(release): version actions'
+
+      - name: Check the outputs
+        env:
+          HAS_CHANGESETS: ${{ steps.open.outputs.has-changesets }}
+          NUMBER: ${{ steps.open.outputs.number }}
+        run: |
+          set -euo pipefail
+          test "${HAS_CHANGESETS}" = 'false'
           test -z "${NUMBER}"
