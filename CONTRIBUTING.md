@@ -50,7 +50,7 @@ Each pull request runs these checks, most of them with the same scripts as your 
 | PR title     | Commitlint on the title, and `lint:commit`                                    |
 | Workflows    | actionlint and zizmor, with the `check-workflows` action. No script runs them |
 
-The rules in `.github/rulesets/protect-default-branch.json` require the four checks, and allow only a squash merge. To change a rule, change the file in a pull request first. An administrator then applies it on GitHub.
+The rules in `.github/rulesets/protect-default-branch.json` require the four checks, and allow only a squash merge. The rules in `.github/rulesets/protect-version-tags.json` block moving or deleting a `v*` tag. To change a rule, change the file in a pull request first. An administrator then applies it on GitHub.
 
 ## Release
 
