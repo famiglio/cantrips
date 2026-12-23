@@ -1,6 +1,6 @@
 ---
-name: spellbook-cspell-config
-description: Sets up CSpell with @famiglio/cspell-config and fixes unknown word errors using English, Spanish, Italian, French, or German configurations, project dictionaries, and cspell:ignore directives. Use when the user creates or changes .config/cspell.yaml or cspell.config.*, adds vocabulary, or fixes spelling errors in a project using spellbook configs.
+name: spellbook-configure-cspell
+description: Sets up CSpell with @famiglio/cspell-config and fixes unknown word errors using English, Spanish, Italian, French, or German configurations, project dictionaries, and cspell:ignore directives. Use when the user creates or changes .config/cspell.yaml or cspell.config.*, adds vocabulary, or fixes spelling errors in a project that uses the @famiglio configs.
 license: MIT
 compatibility: Needs Node.js and pnpm.
 metadata:

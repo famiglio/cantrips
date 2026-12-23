@@ -1,6 +1,6 @@
 ---
-name: spellbook-git-config
-description: Adds and updates the Git configuration of @famiglio/git-config for global user defaults or project-local .gitconfig, .gitattributes, and .gitignore files. Use when the user sets up Git defaults on a machine or repository, or wants to fix line endings, aliases, or ignore patterns using spellbook configs.
+name: spellbook-configure-git
+description: Adds and updates the Git configuration of @famiglio/git-config for global user defaults or project-local .gitconfig, .gitattributes, and .gitignore files. Use when the user sets up Git defaults on a machine or repository, or wants to fix line endings, aliases, or ignore patterns with the @famiglio configs.
 license: MIT
 compatibility: Needs Git, Node.js, and pnpm.
 metadata:

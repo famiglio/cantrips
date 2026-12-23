@@ -1,6 +1,6 @@
 ---
-name: spellbook-eslint-plugin
-description: Sets up, extends, and troubleshoots ESLint flat configs with @famiglio/eslint-plugin across JavaScript, TypeScript, JSON, Markdown, CSS, shell scripts, and Next.js. Use when the user creates or changes eslint.config.*, adds rule overrides or ignores, or fixes ESLint errors in a project using spellbook configs.
+name: spellbook-configure-eslint
+description: Sets up, extends, and troubleshoots ESLint flat configs with @famiglio/eslint-plugin across JavaScript, TypeScript, JSON, Markdown, CSS, shell scripts, and Next.js. Use when the user creates or changes eslint.config.*, adds rule overrides or ignores, or fixes ESLint errors in a project that uses the @famiglio configs.
 license: MIT
 compatibility: Needs Node.js and pnpm.
 metadata:

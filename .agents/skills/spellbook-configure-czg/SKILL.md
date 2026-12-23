@@ -1,6 +1,6 @@
 ---
-name: spellbook-cz-config
-description: Sets up and customizes the czg interactive commit prompt with @famiglio/cz-config so generated commit messages match @famiglio/commitlint-config types, scopes, and header limits. Use when the user creates or changes cz.config.*, adds a commit script, turns emoji on or off, or customizes prompt options in a project using spellbook configs.
+name: spellbook-configure-czg
+description: Sets up and customizes the czg interactive commit prompt with @famiglio/cz-config so generated commit messages match @famiglio/commitlint-config types, scopes, and header limits. Use when the user creates or changes cz.config.*, adds a commit script, turns emoji on or off, or customizes prompt options in a project that uses the @famiglio configs.
 license: MIT
 compatibility: Needs Node.js and pnpm.
 metadata:

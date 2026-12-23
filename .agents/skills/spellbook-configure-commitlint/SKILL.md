@@ -1,6 +1,6 @@
 ---
-name: spellbook-commitlint-config
-description: Sets up Commitlint with @famiglio/commitlint-config to enforce Conventional Commits with workspace packages as scopes, wires it into Lefthook and CI, and guides writing passing commit messages. Use when the user creates or changes commitlint.config.*, sets up a commit-msg hook, asks which type or scope to use, or a commit is rejected in a project using spellbook configs.
+name: spellbook-configure-commitlint
+description: Sets up Commitlint with @famiglio/commitlint-config to enforce Conventional Commits with workspace packages as scopes, wires it into Lefthook and CI, and guides writing passing commit messages. Use when the user creates or changes commitlint.config.*, sets up a commit-msg hook, asks which type or scope to use, or a commit is rejected in a project that uses the @famiglio configs.
 license: MIT
 compatibility: Needs Node.js and pnpm. Checking commits in a hook needs Git and Lefthook.
 metadata:
@@ -70,7 +70,7 @@ metadata:
    printf '%s\n' 'feat: add dark theme' | pnpm exec commitlint --verbose
    ```
 
-6. When writing or fixing commit messages, follow the rules enforced by `@famiglio/commitlint-config`:
+6. When writing or fixing commit messages, first read the project's own rules: run `ls docs/standards`, and read `docs/standards/commit-messages.md` if it exists, and then `docs/standards/commit-messages.local.md`, which wins where the two differ. Then follow the rules enforced by `@famiglio/commitlint-config`:
    - Use `<type>(<scope>): <summary>` with an allowed type (`feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `build`, `ci`, `chore`, `revert`).
    - Use a scope only when allowed: in a monorepo, use the changed package's `name`, `release` for version bumps, or an extra scope that `createConfig({ scopes })` adds; in a single-package repo, where any scope passes, use one only if the project already does.
    - Start the summary with a lowercase imperative verb with no trailing period, keep the header at most 100 characters, and wrap body and footer lines at 100 characters.

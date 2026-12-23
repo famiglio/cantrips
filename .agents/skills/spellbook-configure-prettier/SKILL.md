@@ -1,6 +1,6 @@
 ---
-name: spellbook-prettier-config
-description: Sets up, extends, and troubleshoots Prettier with @famiglio/prettier-config, including plugin resolution, framework configs, and .prettierignore generation. Use when the user creates or changes prettier.config.*, adds a Prettier plugin, updates .prettierignore, or fixes formatting mismatches in a project using spellbook configs.
+name: spellbook-configure-prettier
+description: Sets up, extends, and troubleshoots Prettier with @famiglio/prettier-config, including plugin resolution, framework configs, and .prettierignore generation. Use when the user creates or changes prettier.config.*, adds a Prettier plugin, updates .prettierignore, or fixes formatting mismatches in a project that uses the @famiglio configs.
 license: MIT
 compatibility: Needs Node.js and pnpm.
 metadata:

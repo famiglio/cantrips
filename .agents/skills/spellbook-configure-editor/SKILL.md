@@ -1,5 +1,5 @@
 ---
-name: spellbook-ide-config
+name: spellbook-configure-editor
 description: Adds and updates .editorconfig, .vscode/settings.json, and .vscode/extensions.json from @famiglio/ide-config so editors match spellbook formatting, linting, and spell-checking. Use when the user sets up IDE or editor settings, updates .editorconfig or .vscode/*, or fixes editor and Prettier formatting mismatches.
 license: MIT
 compatibility: Needs Node.js and pnpm.
@@ -8,7 +8,7 @@ metadata:
   package: '@famiglio/ide-config'
 ---
 
-# Configure IDE files
+# Configure the editor
 
 1. See what the project already has:
 
