@@ -6,6 +6,14 @@ Minor spells for your CI/CD pipelines. Reusable GitHub Actions for the Famiglio 
 
 Each action lives in its own folder in `actions/`, and you can use it from any workflow of a Famiglio repository.
 
+## Contents
+
+- [Actions](#actions)
+- [Use an action](#use-an-action)
+- [Agent skills](#agent-skills)
+- [Set up](#set-up)
+- [License](#license)
+
 ## Actions
 
 | Action                                                     | What it does                                                                               |
