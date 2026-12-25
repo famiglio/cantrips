@@ -5,7 +5,6 @@
 **/*.min.*
 **/*.map
 **/*.tsbuildinfo
-**/*.d.ts
 **/.cache/**
 **/.temp/**
 **/.tmp/**
@@ -14,8 +13,6 @@
 # Node.js dependencies, build outputs, and caches
 **/node_modules/**
 **/dist/**
-**/build/**
-**/out/**
 **/out-tsc/**
 **/coverage/**
 **/.next/**
@@ -37,6 +34,8 @@
 **/.docusaurus/**
 **/.storybook-out/**
 **/storybook-static/**
+**/next-env.d.ts
+**/worker-configuration.d.ts
 
 # Lock files
 **/package-lock.json
@@ -47,12 +46,12 @@
 
 # Rust
 **/target/**
-**/.cargo/**
+**/.cargo/git/**
+**/.cargo/registry/**
 **/Cargo.lock
 
 # Go
 **/go.sum
-**/go.work
 **/go.work.sum
 **/vendor/**
 **/.gopath/**
@@ -68,23 +67,17 @@
 **/.ruff_cache/**
 **/.venv/**
 **/venv/**
-**/env/**
 **/.ipynb_checkpoints/**
 
-# AI coding agents
-**/.agents/**
-**/.claude/**
-**/.cursor/**
-**/.gemini/**
-**/.windsurf/**
-**/.roo/**
-**/.aider*
-**/.cursorrules
-**/.cursorignore
-**/.clinerules
-**/.roorules
-**/.github/copilot-instructions.md
-**/.github/instructions/**
+# Files that AI agents download or generate
+**/.agents/plugins/**
+**/.agents/skills/**
+**/.aider.chat.history.md
+**/.aider.input.history
+**/.aider.llm.history
+**/.aider.tags.cache.*/**
+**/.claude/settings.local.json
+**/.claude/worktrees/**
 **/skills-lock.json
 
 # Version control, editors, and tools
@@ -92,24 +85,22 @@
 **/.svn/**
 **/.hg/**
 **/.idea/**
-**/.vscode/**
-**/.editorconfig
 **/.eslintcache
-**/.babelrc
-**/.prettier*
+**/.prettiercache
 **/.nx/**
 **/.cspell/**
 **/.history/**
 **/.sass-cache/**
 **/.gradle/**
 **/.terraform/**
-**/.docker/**
 **/.kube/**
-**/.devcontainer/**
+**/devcontainer-lock.json
 **/.direnv/**
 **/.astro/**
 **/.codacy/**
-**/.changeset/**
+**/.changeset/README.md
+**/.changeset/config.json
+**/.changeset/pre.json
 
 # Windows and WSL
 **/*:Zone.Identifier
@@ -122,17 +113,9 @@
 **/swapfile.sys
 **/hiberfil.sys
 
-# Templates and other files
+# Other files
 **/connect.lock
-**/*.hbs
-**/*.mustache
 
 # Exact copies of the standards of famiglio/rede, except the *.local.md files
 docs/standards/*.md
 !docs/standards/*.local.md
-
-# Exceptions (keep last, so that they override the patterns above)
-!**/.vscode/**
-!**/.prettier*
-!**/.editorconfig
-!**/*.hbs
