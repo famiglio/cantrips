@@ -33,43 +33,45 @@ The other files in `docs/standards/` are exact copies from [Famiglio Rede](https
 
 ### Work together
 
-- [Work on an issue](docs/standards/work-on-issue.md), from rede 0.33.1
-- [Git commits](docs/standards/git-commits.md), from rede 0.33.1
-- [Commit messages](docs/standards/commit-messages.md), from rede 0.33.1
-- [Pull requests](docs/standards/pull-requests.md), from rede 0.33.1
-- [Documentation](docs/standards/documentation.md), from rede 0.33.1
-- [AI agents](docs/standards/ai-agents.md), from rede 0.33.1
+- [Work on an issue](docs/standards/work-on-issue.md), from rede 0.39.0
+- [Planning](docs/standards/planning.md), from rede 0.39.0
+- [Git commits](docs/standards/git-commits.md), from rede 0.39.0
+- [Commit messages](docs/standards/commit-messages.md), from rede 0.39.0
+- [Pull requests](docs/standards/pull-requests.md), from rede 0.39.0
+- [Documentation](docs/standards/documentation.md), from rede 0.39.0
+- [AI agents](docs/standards/ai-agents.md), from rede 0.39.0
 
 ### Set up a repository
 
-- [Repository](docs/standards/repository.md), from rede 0.33.1
-- [Development environment](docs/standards/development-environment.md), from rede 0.33.1
-- [Branch protection](docs/standards/branch-protection.md), from rede 0.33.1
-- [Workflows](docs/standards/workflows.md), from rede 0.33.1
-- [Quality checks](docs/standards/quality-checks.md), from rede 0.33.1
-- [Dependencies](docs/standards/dependencies.md), from rede 0.33.1
-- [package.json](docs/standards/packagejson.md), from rede 0.33.1
-- [Scripts](docs/standards/scripts.md), from rede 0.33.1
-- [Skills](docs/standards/skills.md), from rede 0.33.1
-- [Monorepos](docs/standards/monorepos.md), from rede 0.33.1
-- [Releases](docs/standards/releases.md), from rede 0.33.1
+- [Repository](docs/standards/repository.md), from rede 0.39.0
+- [Development environment](docs/standards/development-environment.md), from rede 0.39.0
+- [Branch protection](docs/standards/branch-protection.md), from rede 0.39.0
+- [Workflows](docs/standards/workflows.md), from rede 0.39.0
+- [Quality checks](docs/standards/quality-checks.md), from rede 0.39.0
+- [Dependencies](docs/standards/dependencies.md), from rede 0.39.0
+- [package.json](docs/standards/packagejson.md), from rede 0.39.0
+- [Scripts](docs/standards/scripts.md), from rede 0.39.0
+- [Skills](docs/standards/skills.md), from rede 0.39.0
+- [Monorepos](docs/standards/monorepos.md), from rede 0.39.0
+- [Releases](docs/standards/releases.md), from rede 0.39.0
 
 ### Write code
 
-- [File names](docs/standards/filenames.md), from rede 0.33.1
-- [JavaScript](docs/standards/javascript.md), from rede 0.33.1
-- [TypeScript](docs/standards/typescript.md), from rede 0.33.1
-- [Testing](docs/standards/testing.md), from rede 0.33.1
-- [Error handling](docs/standards/error-handling.md), from rede 0.33.1
-- [Input validation](docs/standards/input-validation.md), from rede 0.33.1
-- [Logging](docs/standards/logging.md), from rede 0.33.1
+- [File names](docs/standards/filenames.md), from rede 0.39.0
+- [JavaScript](docs/standards/javascript.md), from rede 0.39.0
+- [TypeScript](docs/standards/typescript.md), from rede 0.39.0
+- [Code structure](docs/standards/code-structure.md), from rede 0.39.0
+- [Testing](docs/standards/testing.md), from rede 0.39.0
+- [Error handling](docs/standards/error-handling.md), from rede 0.39.0
+- [Input validation](docs/standards/input-validation.md), from rede 0.39.0
+- [Logging](docs/standards/logging.md), from rede 0.39.0
 
 ### Use a language or a tool
 
-- [Node.js](docs/standards/nodejs.md), from rede 0.33.1
+- [Node.js](docs/standards/nodejs.md), from rede 0.39.0
 
 ### Keep it safe
 
-- [Secrets](docs/standards/secrets.md), from rede 0.33.1
-- [Vulnerabilities](docs/standards/vulnerabilities.md), from rede 0.33.1
-- [Runtime configuration](docs/standards/runtime-configuration.md), from rede 0.33.1
+- [Secrets](docs/standards/secrets.md), from rede 0.39.0
+- [Vulnerabilities](docs/standards/vulnerabilities.md), from rede 0.39.0
+- [Runtime configuration](docs/standards/runtime-configuration.md), from rede 0.39.0

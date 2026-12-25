@@ -14,8 +14,3 @@ minimumReleaseAgeExclude:
   # The Famiglio team publishes these packages, so they skip the wait. Remove this
   # line if someone else can publish under the scope.
   - '@famiglio/*'
-
-# Prettier finds the plugins of `@famiglio/prettier-config` only at the root.
-publicHoistPattern:
-  - '*prettier-plugin-*'
-  - '@prettier/plugin-*'
