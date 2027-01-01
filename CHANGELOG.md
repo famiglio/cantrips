@@ -1,5 +1,11 @@
 # cantrips
 
+## 0.7.0
+
+### Minor Changes
+
+- [#43](https://github.com/famiglio/cantrips/pull/43) [`65446f9`](https://github.com/famiglio/cantrips/commit/65446f9982e88db25cdfdc9be7107781b8769628) Thanks [@dcdavidev](https://github.com/dcdavidev)! - `setup-pnpm` installs the dependencies through Socket Firewall, which blocks the packages that Socket knows as malware. It needs no token. Set the new `firewall` input to `false` to turn it off.
+
 ## 0.6.1
 
 ### Patch Changes
