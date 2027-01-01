@@ -46,9 +46,15 @@ jobs:
 
       # "npx skills add" shows a risk from Snyk for each skill, and this is the
       # scanner of Snyk. It sends the skills to the API of Snyk. --ci fails on any
-      # risk, and needs --dangerously-run-mcp-servers: only SKILL.md files are
+      # other risk, and needs --dangerously-run-mcp-servers: only SKILL.md files are
       # named here, so there is no MCP server to run.
+      #
+      # Each skill adds an action of this repository to a workflow, which Snyk
+      # reports as unverifiable_dependencies, because it does not know the
+      # publisher. This also hides the risk for a dependency of someone else, so
+      # look for new ones in the review. Remove the exception if Snyk stops
+      # reporting it.
       - name: Scan the skills
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-        run: uvx "snyk-agent-scan@${AGENT_SCAN_VERSION}" scan --ci --dangerously-run-mcp-servers skills/*/SKILL.md
+        run: uvx "snyk-agent-scan@${AGENT_SCAN_VERSION}" scan --ci --ignore-risks unverifiable_dependencies --dangerously-run-mcp-servers skills/*/SKILL.md
