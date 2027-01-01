@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Stops when an input of setup-pnpm is not true or false, because a typo such as
 # "flase" would change what the action does without a message.
-# The caller sets INPUT_CACHE and INPUT_INSTALL.
+# The caller sets INPUT_CACHE, INPUT_INSTALL and INPUT_FIREWALL.
 set -euo pipefail
 
 check_boolean() {
@@ -14,6 +14,7 @@ check_boolean() {
 
 check_boolean cache "${INPUT_CACHE:-}"
 check_boolean install "${INPUT_INSTALL:-}"
+check_boolean firewall "${INPUT_FIREWALL:-}"
 
 for file in package.json .nvmrc; do
   if [ ! -f "${file}" ]; then

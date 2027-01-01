@@ -29,12 +29,27 @@ In a job that has secrets or publishes a package, turn the cache off, so that th
     cache: false
 ```
 
+## Firewall
+
+The action installs the dependencies through the free edition of [Socket Firewall](https://github.com/SocketDev/sfw-free), which blocks the packages that Socket knows as malware. It needs no token. When it blocks a package, the install fails, and the summary of the job names the package.
+
+- It checks only what pnpm downloads. With the cache on, a package that is already in the pnpm store is not checked again.
+- With `install: false`, it does nothing: an install in a later step does not go through the firewall.
+- It asks Socket about each package. If Socket does not work and blocks your jobs, turn it off for a while:
+
+```yaml
+- uses: famiglio/cantrips/actions/setup-pnpm@main
+  with:
+    firewall: false
+```
+
 ## Inputs
 
-| Input     | Required | Default | What it does                                            |
-| --------- | -------- | ------- | ------------------------------------------------------- |
-| `cache`   | No       | `true`  | Restores and saves the pnpm store between runs.         |
-| `install` | No       | `true`  | Installs the dependencies, with the lock file as it is. |
+| Input      | Required | Default | What it does                                                       |
+| ---------- | -------- | ------- | ------------------------------------------------------------------ |
+| `cache`    | No       | `true`  | Restores and saves the pnpm store between runs.                    |
+| `install`  | No       | `true`  | Installs the dependencies, with the lock file as it is.            |
+| `firewall` | No       | `true`  | Installs them through Socket Firewall, which blocks known malware. |
 
 Each input is `true` or `false`. The action fails with a clear message on another value.
 

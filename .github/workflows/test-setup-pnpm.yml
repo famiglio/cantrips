@@ -64,6 +64,69 @@ jobs:
             test ! -e node_modules
           fi
 
+      # The firewall is on by default, and only for an install.
+      - name: Check the firewall
+        env:
+          INSTALL: ${{ matrix.install }}
+        run: |
+          set -euo pipefail
+          if [ "${INSTALL}" = 'true' ]; then
+            command -v sfw
+          else
+            ! command -v sfw || exit 1
+          fi
+
+  # The job above covers Linux.
+  systems:
+    name: Setup on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # No cache, so that every package goes through the firewall.
+      - name: Setup pnpm
+        uses: $/actions/setup-pnpm
+        with:
+          cache: false
+
+      - name: Check the firewall and the dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v sfw
+          pnpm exec prettier --version
+
+  no-firewall:
+    name: Setup without the firewall
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup pnpm
+        uses: $/actions/setup-pnpm
+        with:
+          firewall: false
+
+      - name: Check the firewall and the dependencies
+        run: |
+          set -euo pipefail
+          ! command -v sfw || exit 1
+          pnpm exec prettier --version
+
   invalid-input:
     name: Refuse an invalid input
     runs-on: ubuntu-latest
