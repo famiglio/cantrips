@@ -1,0 +1,46 @@
+# Dependabot security updates for cantrips.
+# Docs: https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference
+#
+# Renovate opens the version updates (see renovate.json5), so the limit of 0
+# turns them off here. It does not limit the security updates. The cooldown is
+# for version updates only too: zizmor asks for it, in case someone turns them on.
+#
+# Commit messages and titles must pass @famiglio/commitlint-config: "deps" is
+# not an allowed scope, so "include: scope" is left out. The types are the ones
+# that Renovate uses, for example "build: bump minimatch from 11.0.13 to 11.0.31".
+# Do not set target-branch: these options would no longer apply to the security
+# updates.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: build
+
+  # The workflows of this repository.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: ci
+
+  # The actions that this repository publishes: "/" does not cover them.
+  - package-ecosystem: github-actions
+    directories:
+      - /actions/*
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 0
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: build
