@@ -43,14 +43,15 @@ There is no build and no spelling check, so those commands of the Famiglio guide
 
 Each pull request runs these checks, most of them with the same scripts as your computer:
 
-| Check        | What it runs                                                                  |
-| ------------ | ----------------------------------------------------------------------------- |
-| Code quality | `lint`, `lint:types` and `fmt`                                                |
-| Configs      | `validate:config:lefthook` and `validate:config:renovate`                     |
-| PR title     | Commitlint on the title, and `lint:commit`                                    |
-| Workflows    | actionlint and zizmor, with the `check-workflows` action. No script runs them |
+| Check          | What it runs                                                                                                                                  |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| Code quality   | `lint`, `lint:types` and `fmt`                                                                                                                |
+| Configs        | `validate:config:lefthook` and `validate:config:renovate`                                                                                     |
+| PR title       | Commitlint on the title, and `lint:commit`                                                                                                    |
+| Workflows      | actionlint and zizmor, with the `check-workflows` action. No script runs them                                                                 |
+| Skill security | Snyk Agent Scan on each `SKILL.md`, which it sends to Snyk. It is not required, and does not run on the pull requests of forks and Dependabot |
 
-The rules in `.github/rulesets/protect-default-branch.json` require the four checks, and allow only a squash merge. The rules in `.github/rulesets/protect-version-tags.json` block moving or deleting a `v*` tag. To change a rule, change the file in a pull request first. An administrator then applies it on GitHub.
+The rules in `.github/rulesets/protect-default-branch.json` require the first four checks, and allow only a squash merge. The rules in `.github/rulesets/protect-version-tags.json` block moving or deleting a `v*` tag. To change a rule, change the file in a pull request first. An administrator then applies it on GitHub.
 
 ## Release
 
