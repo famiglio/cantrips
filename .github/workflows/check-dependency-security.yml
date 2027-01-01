@@ -47,3 +47,9 @@ jobs:
       # only downloads them, and runs no script of a package or of the project.
       - name: Download the dependencies through the firewall
         run: sfw pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Show the report of the firewall
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          jq 'map_values(if type == "array" or type == "object" then {count: length, first: (to_entries | map(.value) | .[:3])} else . end)' "${SFW_JSON_REPORT_PATH}"
