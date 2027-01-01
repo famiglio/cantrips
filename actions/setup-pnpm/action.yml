@@ -15,6 +15,10 @@ inputs:
     description: Whether to install the dependencies, with the lock file as it is.
     required: false
     default: 'true'
+  firewall:
+    description: Whether to install the dependencies through Socket Firewall, which blocks known malware. It does nothing when install is false.
+    required: false
+    default: 'true'
 
 runs:
   using: composite
@@ -24,6 +28,7 @@ runs:
       env:
         INPUT_CACHE: ${{ inputs.cache }}
         INPUT_INSTALL: ${{ inputs.install }}
+        INPUT_FIREWALL: ${{ inputs.firewall }}
       run: bash "${{ github.action_path }}/check-inputs.sh"
 
     # Installs the pnpm version of packageManager in package.json.
@@ -38,7 +43,27 @@ runs:
         # Without this, setup-node can still turn on a cache by itself.
         package-manager-cache: ${{ inputs.cache == 'true' }}
 
+    # The free edition needs no token, so it also works on the pull requests of
+    # forks and Dependabot. Leave out firewall-version: the action pins it, with
+    # its checksum.
+    - name: Setup Socket Firewall
+      if: inputs.install == 'true' && inputs.firewall == 'true'
+      uses: SocketDev/action@9ba0dc64cc8718a5e775c1cbcad779f4788bf6a6 # v1.4.0
+      with:
+        mode: firewall-free
+        # Only the install below goes through the firewall, and not the later
+        # commands of the job.
+        shims: false
+        use-cache: ${{ inputs.cache }}
+        # Every job has this step: write a summary only when something is wrong.
+        job-summary: errors
+
+    - name: Install dependencies through the firewall
+      if: inputs.install == 'true' && inputs.firewall == 'true'
+      shell: bash
+      run: sfw pnpm install --frozen-lockfile
+
     - name: Install dependencies
-      if: inputs.install == 'true'
+      if: inputs.install == 'true' && inputs.firewall != 'true'
       shell: bash
       run: pnpm install --frozen-lockfile
